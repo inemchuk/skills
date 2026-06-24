@@ -1,0 +1,45 @@
+{
+  "name": "tx-doctor-skill",
+  "version": "0.1.0",
+  "description": "Symptom-first Solana transaction-lifecycle skill: decode errors and land transactions reliably.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "tx-doctor": "dist/tx-doctor.js",
+    "tx-decode-error": "dist/decode-error.js",
+    "tx-simulate": "dist/simulate.js",
+    "tx-estimate-fee": "dist/estimate-fee.js",
+    "tx-inspect": "dist/inspect-tx.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node dist/tx-doctor.js --help >/dev/null && node dist/tx-doctor.js decode 0x1 --program spl-token >/dev/null && node dist/tx-doctor.js decode 0x1771 >/dev/null && echo 'smoke ok'"
+  },
+  "keywords": [
+    "solana",
+    "transaction",
+    "debugging",
+    "priority-fees",
+    "compute-units",
+    "jito",
+    "claude-skill"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  },
+  "dependencies": {
+    "@solana-program/compute-budget": "^0.16.0",
+    "@solana-program/system": "^0.12.2",
+    "@solana-program/token": "^0.14.0",
+    "@solana/kit": "^6.10.0"
+  }
+}
